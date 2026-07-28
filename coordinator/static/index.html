@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Airflow Scheduler</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"></div>
+            <h1>Mini Airflow</h1>
+            <span class="badge">Distributed task scheduler</span>
+        </div>
+        <div class="system-status">
+            <span class="status-indicator">Coordinator Active</span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- TOP: Workers Monitor -->
+        <section class="card workers-section">
+            <div class="card-header">
+                <h2>Worker Nodes Cluster</h2>
+            </div>
+            <div class="workers-grid" id="workers-pool">
+                <!-- Rendered dynamically -->
+                <div class="placeholder-text">Scanning worker pool status...</div>
+            </div>
+        </section>
+
+        <!-- MIDDLE: Workspace -->
+        <div class="workspace-split">
+            <!-- Left: DAGs & Action Trigger -->
+            <section class="card dags-card">
+                <div class="card-header">
+                    <h2>Registered DAGs</h2>
+                </div>
+                <div class="dags-list" id="dags-list">
+                    <!-- Rendered dynamically -->
+                    <div class="placeholder-text">Querying DAG registry...</div>
+                </div>
+            </section>
+
+            <!-- Right: Active DAG Runs -->
+            <section class="card runs-card">
+                <div class="card-header">
+                    <h2>DAG Executions History</h2>
+                </div>
+                <div class="runs-table-wrapper">
+                    <table class="data-table" id="runs-table">
+                        <thead>
+                            <tr>
+                                <th>Run ID</th>
+                                <th>DAG ID</th>
+                                <th>Status</th>
+                                <th>Start Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rendered dynamically -->
+                            <tr>
+                                <td colspan="5" class="text-center placeholder-text">No runs logged. Trigger a DAG to execute.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- BOTTOM: Run details and logs -->
+        <div class="execution-details-grid">
+            <!-- Active Run Details -->
+            <section class="card task-instances-card">
+                <div class="card-header">
+                    <h2 id="instances-title">Task Instances (Select a run above)</h2>
+                </div>
+                <div class="instances-table-wrapper">
+                    <table class="data-table" id="instances-table">
+                        <thead>
+                            <tr>
+                                <th>Task ID</th>
+                                <th>Status</th>
+                                <th>Worker Node</th>
+                                <th>Retries</th>
+                                <th>Logs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="text-center placeholder-text">Select a DAG execution run to view task graph nodes.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Terminal Log Viewer -->
+            <section class="card log-viewer-card">
+                <div class="card-header">
+                    <h2>Log Terminal Output</h2>
+                </div>
+                <div class="terminal-logs" id="terminal-logs-window">
+                    <div class="terminal-line placeholder">Logs will stream here when you click "View Logs" on a task instance...</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>Mini Airflow Distributed Scheduler MVP &bull; Quantitative & Systems Development Portfolio</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

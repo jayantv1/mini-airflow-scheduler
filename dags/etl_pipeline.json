@@ -1,0 +1,38 @@
+{
+  "id": "etl_pipeline",
+  "schedule": "0 0 * * *",
+  "tasks": [
+    {
+      "id": "download_data",
+      "type": "shell",
+      "command": "echo 'Downloading raw CSV market tick records...' && sleep 2 && echo 'Download complete.'",
+      "dependencies": [],
+      "retries": 1,
+      "retry_delay": 5
+    },
+    {
+      "id": "clean_null_fields",
+      "type": "shell",
+      "command": "echo 'Cleaning missing data points...' && sleep 1 && echo 'Cleanup done.'",
+      "dependencies": ["download_data"],
+      "retries": 2,
+      "retry_delay": 5
+    },
+    {
+      "id": "calculate_statistics",
+      "type": "shell",
+      "command": "echo 'Computing moving averages and correlation matrices...' && sleep 3 && echo 'Calculations finished.'",
+      "dependencies": ["clean_null_fields"],
+      "retries": 1,
+      "retry_delay": 5
+    },
+    {
+      "id": "export_reports",
+      "type": "shell",
+      "command": "echo 'Generating quantitative PDF executive summary...' && sleep 2 && echo 'Report exported successfully.'",
+      "dependencies": ["calculate_statistics"],
+      "retries": 1,
+      "retry_delay": 5
+    }
+  ]
+}

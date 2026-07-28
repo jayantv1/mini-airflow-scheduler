@@ -1,0 +1,30 @@
+{
+  "id": "database_backup",
+  "schedule": "*/30 * * * *",
+  "tasks": [
+    {
+      "id": "dump_sqlite",
+      "type": "shell",
+      "command": "echo 'Dumping SQLite tables schemas...' && sleep 2 && echo 'SQLite database dump created.'",
+      "dependencies": [],
+      "retries": 1,
+      "retry_delay": 2
+    },
+    {
+      "id": "compress_tarball",
+      "type": "shell",
+      "command": "echo 'Compressing backup package to tarball...' && sleep 1 && echo 'Created backup.tar.gz'",
+      "dependencies": ["dump_sqlite"],
+      "retries": 1,
+      "retry_delay": 2
+    },
+    {
+      "id": "upload_aws_s3",
+      "type": "shell",
+      "command": "echo 'Uploading backup.tar.gz to S3 bucket standard-glacier...' && sleep 3 && echo 'AWS upload succeeded. File marked as archived.'",
+      "dependencies": ["compress_tarball"],
+      "retries": 2,
+      "retry_delay": 5
+    }
+  ]
+}
